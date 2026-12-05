@@ -306,6 +306,7 @@
         matchTrack: matchTrack,
         searchTracks: searchTracks,
         onSettingButtonClick: onSettingButtonClick,
+        clearSkipLog: clearSkipLog,
         clear_skipped_log: clearSkipLog,
         // Exported for unit testing
         _detectMatchReason: detectMatchReason

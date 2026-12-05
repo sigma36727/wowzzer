@@ -1,13 +1,14 @@
 {
   "name": "instrumental-cleanup",
   "displayName": "Instrumental & Off-Vocal Cleanup",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Automatically detects and removes or skips (Instrumental), (Inst.), (Ins), (Off Vocal), and (Karaoke) tracks during post-processing and track matching.",
   "author": "Community Utility",
   "type": [
     "download_provider"
   ],
   "permissions": {
+    "network": [],
     "storage": true,
     "file": true
   },
@@ -41,51 +42,46 @@
       "label": "Filter (Instrumental) / (Inst.) / (Ins)",
       "description": "Match tracks tagged with Instrumental, Inst., Inst, or Ins.",
       "type": "boolean",
-      "required": false
+      "default": true
     },
     {
       "key": "filter_off_vocal",
       "label": "Filter (Off Vocal) / (Karaoke) / (Backing Track)",
       "description": "Match tracks tagged with Off Vocal, Vocal Off, Karaoke, Backing Track, or Minus One.",
       "type": "boolean",
-      "required": false
+      "default": true
     },
     {
       "key": "filter_tv_size",
       "label": "Filter (TV Size) / (Short Ver.)",
       "description": "Also match TV Size and Short Version tracks.",
       "type": "boolean",
-      "required": false
+      "default": false
     },
     {
       "key": "custom_keywords",
       "label": "Custom Filter Keywords",
       "description": "Optional comma-separated keywords to treat as unwanted versions (e.g. demo, acapella).",
       "type": "string",
-      "required": false
+      "default": ""
     },
     {
       "key": "cleanup_mode",
       "label": "Post-Download Cleanup Action",
-      "description": "Choose whether to delete matched files immediately after download or only log them.",
+      "description": "Choose delete_file to remove matched files immediately after download, or log_only to keep and log them.",
       "type": "select",
+      "default": "delete_file",
       "options": [
-        {
-          "label": "Delete file & abort track",
-          "value": "delete_file"
-        },
-        {
-          "label": "Keep file & log only",
-          "value": "log_only"
-        }
-      ],
-      "required": false
+        "delete_file",
+        "log_only"
+      ]
     },
     {
       "key": "clear_skipped_log",
       "label": "Clear Cleanup Log",
       "description": "Clear the stored history of filtered instrumental/off-vocal tracks.",
-      "type": "button"
+      "type": "button",
+      "action": "clearSkipLog"
     }
   ]
 }

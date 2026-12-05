@@ -1,15 +1,15 @@
 {
     "version":  1,
-    "updated_at":  "2026-12-05T12:06:13Z",
+    "updated_at":  "2026-12-05T12:15:01Z",
     "extensions":  [
                        {
                            "id":  "instrumental-cleanup",
                            "name":  "instrumental-cleanup",
                            "display_name":  "Instrumental & Off-Vocal Cleanup",
-                           "version":  "1.0.0",
+                           "version":  "1.0.1",
                            "description":  "Automatically detects and removes or skips (Instrumental), (Inst.), (Ins), (Off Vocal), and (Karaoke) tracks during post-processing and track matching.",
                            "download_url":  "https://raw.githubusercontent.com/sigma36727/wowzzer/main/extensions/instrumental-cleanup.sflx",
-                           "sha256":  "e950c602104bf193059b612fd69ec40eee216cc8b0b5e297b16d798d899fa5fa",
+                           "sha256":  "5fef3cd045cc273ee290b3f39891972d417fbe41eeb5787bc3fca7761b0f367d",
                            "category":  "utility",
                            "tags":  [
                                         "instrumental",
@@ -18,7 +18,7 @@
                                         "cleanup"
                                     ],
                            "downloads":  0,
-                           "updated_at":  "2026-12-05T12:06:13Z",
+                           "updated_at":  "2026-12-05T12:15:01Z",
                            "min_app_version":  "4.3.0"
                        }
                    ]
