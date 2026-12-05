@@ -8,7 +8,7 @@
                            "display_name":  "Instrumental & Off-Vocal Cleanup",
                            "version":  "1.0.0",
                            "description":  "Automatically detects and removes or skips (Instrumental), (Inst.), (Ins), (Off Vocal), and (Karaoke) tracks during post-processing and track matching.",
-                           "download_url":  "https://raw.githubusercontent.com/<YOUR_GITHUB_USERNAME>/mornye-instrumental-cleanup/main/extensions/instrumental-cleanup.sflx",
+                           "download_url":  "https://raw.githubusercontent.com/sigma36727/wowzzer/main/extensions/instrumental-cleanup.sflx",
                            "sha256":  "e950c602104bf193059b612fd69ec40eee216cc8b0b5e297b16d798d899fa5fa",
                            "category":  "utility",
                            "tags":  [
