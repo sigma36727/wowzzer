@@ -1,7 +1,7 @@
 {
   "name": "download-webhook",
   "displayName": "Download Activity Webhook",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Sends download notifications, tracks songs/albums/artists in a persistent ledger (with .sflb history.ndjson, M3U8, CSV, and text import), and sends your artist/album/song summary to Discord, ntfy, or JSON webhooks on app launch.",
   "author": "Community Utility",
   "type": [

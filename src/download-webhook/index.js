@@ -288,14 +288,59 @@
         };
     }
 
+    function extractJsonObjectsFromStream(text) {
+        var objects = [];
+        var depth = 0;
+        var inString = false;
+        var escaped = false;
+        var startIdx = -1;
+
+        for (var i = 0; i < text.length; i++) {
+            var ch = text.charAt(i);
+            if (inString) {
+                if (escaped) {
+                    escaped = false;
+                } else if (ch === "\\") {
+                    escaped = true;
+                } else if (ch === "\"") {
+                    inString = false;
+                }
+                continue;
+            }
+            if (ch === "\"") {
+                inString = true;
+            } else if (ch === "{") {
+                if (depth === 0) startIdx = i;
+                depth++;
+            } else if (ch === "}") {
+                if (depth > 0) {
+                    depth--;
+                    if (depth === 0 && startIdx !== -1) {
+                        var slice = text.slice(startIdx, i + 1);
+                        try {
+                            var obj = JSON.parse(slice);
+                            var entry = parseJsonEntry(obj);
+                            if (entry) objects.push(entry);
+                        } catch (_objErr) {
+                            // Skip malformed object chunk.
+                        }
+                        startIdx = -1;
+                    }
+                }
+            }
+        }
+        return objects;
+    }
+
     /**
-     * Parses Mornye backup history.ndjson, JSON arrays, M3U8 (#EXTINF + file paths),
-     * CSV (Artist,Album,Title), pipe-delimited, or plain "Artist - Title" lines
-     * into normalized { artist, album, title } entries.
+     * Parses Mornye backup history.ndjson (including newline-stripped single-line pastes),
+     * JSON arrays, M3U8 (#EXTINF + file paths), CSV (Artist,Album,Title), pipe-delimited,
+     * semicolon-separated (;;), or plain "Artist - Title" lines.
      */
     function parseSongListText(rawText) {
         if (!rawText || typeof rawText !== "string") return [];
         var trimmedWhole = rawText.trim();
+
         if (trimmedWhole.charAt(0) === "[") {
             try {
                 var arr = JSON.parse(trimmedWhole);
@@ -308,11 +353,25 @@
                     if (outArr.length > 0) return outArr;
                 }
             } catch (_jsonArrErr) {
-                // Fall through to line-by-line parsing.
+                // Fall through to object stream extraction.
             }
         }
 
-        var lines = rawText.split(/\r?\n/);
+        // Handle NDJSON or concatenated JSON objects (e.g. when iOS TextField strips newlines)
+        if (trimmedWhole.indexOf("{") !== -1 && (trimmedWhole.indexOf("\"trackName\"") !== -1 || trimmedWhole.indexOf("\"title\"") !== -1 || trimmedWhole.indexOf("\"artistName\"") !== -1 || trimmedWhole.indexOf("\"albumArtist\"") !== -1)) {
+            var jsonEntries = extractJsonObjectsFromStream(trimmedWhole);
+            if (jsonEntries.length > 0) {
+                return jsonEntries;
+            }
+        }
+
+        // If newlines were stripped from a ";;"-delimited list, expand back into lines
+        var normalizedText = rawText;
+        if (normalizedText.indexOf("\n") === -1 && normalizedText.indexOf(";;") !== -1) {
+            normalizedText = normalizedText.split(";;").join("\n");
+        }
+
+        var lines = normalizedText.split(/\r?\n/);
         var parsed = [];
         var pendingExtInf = null;
         var csvMap = null;
@@ -321,18 +380,13 @@
             var line = lines[i].trim();
             if (!line) continue;
 
-            // Mornye .sflb history.ndjson line
-            if (line.charAt(0) === "{") {
-                try {
-                    var ndObj = JSON.parse(line);
-                    var ndEntry = parseJsonEntry(ndObj);
-                    if (ndEntry) {
-                        parsed.push(ndEntry);
-                        continue;
-                    }
-                } catch (_ndErr) {
-                    // Not valid JSON line; continue other parsers.
+            // Never misparse raw JSON fragments as CSV
+            if (line.charAt(0) === "{" || line.charAt(0) === "[") {
+                var inlineObjs = extractJsonObjectsFromStream(line);
+                for (var o = 0; o < inlineObjs.length; o++) {
+                    parsed.push(inlineObjs[o]);
                 }
+                continue;
             }
 
             if (/^#EXTM3U/i.test(line)) continue;

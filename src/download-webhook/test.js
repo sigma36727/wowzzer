@@ -165,7 +165,7 @@ assert.strictEqual(discordSummary.embeds[0].title, "Mornye Library Summary");
 assert.ok(discordSummary.embeds[0].description.includes("Artist X"));
 assert.ok(discordSummary.embeds[0].description.includes("2 albums, 2 songs"));
 
-// 8. Parse Mornye backup history.ndjson lines
+// 8. Parse Mornye backup history.ndjson lines (both normal and newline-stripped single-line paste)
 ext.clearLibraryLedger();
 const ndjsonInput = [
     JSON.stringify({ artistName: "Imperial Circus Dead Decadence", albumName: "Album A", trackName: "Track 1" }),
@@ -185,8 +185,16 @@ assert.strictEqual(ndSummary.totals.artists, 2);
 assert.strictEqual(ndSummary.totals.albums, 4);
 assert.strictEqual(ndSummary.totals.songs, 4);
 
+// Simulate iOS single-line TextField stripping all newlines + partial trailing JSON + ;; pipe list
+ext.clearLibraryLedger();
+const strippedNdjson = ndjsonInput.replace(/\r?\n/g, " ") + '{"artistName":"Truncated';
+assert.strictEqual(ext._parseSongListText(strippedNdjson).length, 4);
+
+const semiList = "Kyiku | stray sheep | Song A ;; Itsuki Natsume | Cloud9 | Song B";
+assert.strictEqual(ext._parseSongListText(semiList).length, 2);
+
 // 9. Test webhook button
 const testBtn = ext.testWebhook();
 assert.strictEqual(testBtn.success, true);
 
-console.log("All download-webhook v1.2.0 tests passed!");
+console.log("All download-webhook v1.2.1 tests passed!");
