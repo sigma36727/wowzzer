@@ -1,15 +1,15 @@
 {
     "version":  1,
-    "updated_at":  "2026-12-06T09:42:27Z",
+    "updated_at":  "2026-12-06T12:06:20Z",
     "extensions":  [
                        {
                            "id":  "download-webhook",
                            "name":  "download-webhook",
                            "display_name":  "Download Activity Webhook",
-                           "version":  "1.2.1",
+                           "version":  "1.2.2",
                            "description":  "Sends download notifications, tracks songs/albums/artists in a persistent ledger (with .sflb history.ndjson, M3U8, CSV, and text import), and sends your artist/album/song summary to Discord, ntfy, or JSON webhooks on app launch.",
                            "download_url":  "https://raw.githubusercontent.com/sigma36727/wowzzer/main/extensions/download-webhook.sflx",
-                           "sha256":  "87ae1093ac794da450d47256505c209a9f6f0c050b415d72dffa3421617da6c4",
+                           "sha256":  "8870b1bcaeb447cf2c13b2f28198f2a15448b2ed850809fb9b88caf3fe980940",
                            "category":  "utility",
                            "tags":  [
                                         "webhook",
@@ -19,26 +19,7 @@
                                         "notifications"
                                     ],
                            "downloads":  0,
-                           "updated_at":  "2026-12-06T09:42:27Z",
-                           "min_app_version":  "4.3.0"
-                       },
-                       {
-                           "id":  "instrumental-cleanup",
-                           "name":  "instrumental-cleanup",
-                           "display_name":  "Instrumental & Off-Vocal Cleanup",
-                           "version":  "1.0.1",
-                           "description":  "Automatically detects and removes or skips (Instrumental), (Inst.), (Ins), (Off Vocal), and (Karaoke) tracks during post-processing and track matching.",
-                           "download_url":  "https://raw.githubusercontent.com/sigma36727/wowzzer/main/extensions/instrumental-cleanup.sflx",
-                           "sha256":  "5fef3cd045cc273ee290b3f39891972d417fbe41eeb5787bc3fca7761b0f367d",
-                           "category":  "utility",
-                           "tags":  [
-                                        "instrumental",
-                                        "off-vocal",
-                                        "karaoke",
-                                        "cleanup"
-                                    ],
-                           "downloads":  0,
-                           "updated_at":  "2026-12-06T09:42:27Z",
+                           "updated_at":  "2026-12-06T12:06:20Z",
                            "min_app_version":  "4.3.0"
                        }
                    ]

@@ -277,6 +277,12 @@
 
     function parseJsonEntry(obj) {
         if (!obj || typeof obj !== "object") return null;
+        if (obj.row && typeof obj.row === "object") {
+            if (obj.part && obj.part !== "statistics.listening" && obj.part !== "statistics.listening_sync") {
+                return null;
+            }
+            obj = obj.row;
+        }
         var title = obj.trackName || obj.track_name || obj.title || obj.name || obj.songName || "";
         if (!title) return null;
         var artist = obj.artistName || obj.artist_name || obj.artist || obj.albumArtist || obj.album_artist || "Unknown Artist";

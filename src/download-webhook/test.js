@@ -193,8 +193,21 @@ assert.strictEqual(ext._parseSongListText(strippedNdjson).length, 4);
 const semiList = "Kyiku | stray sheep | Song A ;; Itsuki Natsume | Cloud9 | Song B";
 assert.strictEqual(ext._parseSongListText(semiList).length, 2);
 
+// Parse Mornye backup learning.ndjson lines (statistics.listening + ignore model/taste/outcomes)
+const learningInput = [
+    JSON.stringify({ version: 1 }),
+    JSON.stringify({ model: "{}" }),
+    JSON.stringify({ part: "statistics.listening", row: { title: "KYUBI", artist: "9Lana", album: "KYUBI" } }),
+    JSON.stringify({ part: "statistics.listening_sync", row: { title: "Odo", artist: "Ado", album: "Kyougen" } }),
+    JSON.stringify({ part: "taste.plays", row: { id: 1, song: "9lana|kyubi", artist: "9lana" } })
+].join("\n");
+const learningParsed = ext._parseSongListText(learningInput);
+assert.strictEqual(learningParsed.length, 2);
+assert.strictEqual(learningParsed[0].artist, "9Lana");
+assert.strictEqual(learningParsed[1].artist, "Ado");
+
 // 9. Test webhook button
 const testBtn = ext.testWebhook();
 assert.strictEqual(testBtn.success, true);
 
-console.log("All download-webhook v1.2.1 tests passed!");
+console.log("All download-webhook v1.2.2 tests passed!");

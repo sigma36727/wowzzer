@@ -15,8 +15,7 @@ if (!(Test-Path $Dist)) { New-Item -ItemType Directory -Path $Dist | Out-Null }
 if (!(Test-Path $ExtensionsDir)) { New-Item -ItemType Directory -Path $ExtensionsDir | Out-Null }
 
 $TagsById = @{
-    "instrumental-cleanup" = @("instrumental", "off-vocal", "karaoke", "cleanup")
-    "download-webhook"     = @("webhook", "discord", "ntfy", "home-assistant", "notifications")
+    "download-webhook" = @("webhook", "discord", "ntfy", "home-assistant", "notifications")
 }
 
 $Timestamp = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
