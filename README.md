@@ -1,33 +1,28 @@
-# Instrumental & Off-Vocal Cleanup (Mornye Extension)
+# wowzzer — Mornye Utility Extensions
 
-Standalone Mornye extension repository for detecting and cleaning up `(Instrumental)`, `(Inst.)`, `(Ins)`, `(Off Vocal)`, `(Karaoke)`, `(Backing Track)`, and `(Minus One)` tracks.
+Unified Mornye extension repository containing **2 separate `.sflx` extensions**:
 
-## Repository Structure
-- `manifest.json` & `index.js` — Extension source.
-- `extensions/instrumental-cleanup.sflx` — Packaged extension for Mornye.
-- `registry.json` — Mornye custom repository index (with SHA-256 checksum).
-- `build.ps1` — Rebuilds `.sflx` and updates `registry.json`.
-- `test.js` — Node.js unit tests.
+1. **Instrumental & Off-Vocal Cleanup** (`extensions/instrumental-cleanup.sflx`, v1.0.1)
+   - Detects and removes or logs `(Instrumental)`, `(Inst.)`, `(Ins)`, `(Off Vocal)`, `(Karaoke)`, `(Backing Track)`, and `(Minus One)` tracks.
+2. **Download Activity Webhook** (`extensions/download-webhook.sflx`, v1.1.0)
+   - Sends download alerts, maintains a persistent **Artist / Album / Song ledger** (for new downloads plus imported M3U8/CSV/text song lists), and sends your Artist → Album count → Song count breakdown to **Discord**, **ntfy**, or **JSON** webhooks on app launch or button tap.
 
-## Publish as Your Own GitHub Repository
-1. Create a new public repository on GitHub named `mornye-instrumental-cleanup`.
-2. Update `registry.json` with your GitHub username (or run in PowerShell):
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File .\build.ps1 -GithubUser YOUR_GITHUB_USERNAME
-   ```
-3. Upload all tracked files (`manifest.json`, `index.js`, `registry.json`, `extensions/instrumental-cleanup.sflx`, `build.ps1`, `test.js`, `README.md`, `.gitignore`) via GitHub Web UI (**Add file → Upload files**) or push via Git / GitHub Desktop:
-   ```powershell
-   git init
-   git branch -M main
-   git add .
-   git commit -m "Initial release: instrumental and off-vocal cleanup"
-   git remote add origin https://github.com/YOUR_GITHUB_USERNAME/mornye-instrumental-cleanup.git
-   git push -u origin main
-   ```
-4. In Mornye → **Extensions → Repositories**, add:
-   ```text
-   https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/mornye-instrumental-cleanup/main/registry.json
-   ```
+## How to Export Your Existing Mornye Library & Import It Into the Webhook Extension
+1. **Export from Mornye:** In Mornye’s **Library**, export your songs/collection as an **`.m3u8`** file.
+2. **Import into `download-webhook`:**
+   - **Option A (No hosting needed):** Open the `.m3u8` file in a text/notes app, copy its contents, paste into **Or Paste Song List** in `download-webhook` Settings, and tap **Import Song List Into Ledger**.
+   - **Option B (For large libraries):** Upload the `.m3u8` (or `.csv`) file to an unlisted GitHub Gist, copy the **Raw** URL, paste it into **Import Song List URL**, and tap **Import Song List Into Ledger**.
+3. **Verify:** Tap **Send Library Summary Now** (or leave **Send Library Summary on App Start** enabled to receive it automatically whenever Mornye loads the extension).
 
-## Important Note
-Mornye’s sandboxed extension API runs `postProcessV2` **after** a track is downloaded, while tracklist browsing (`getAlbum` / `getPlaylist` / `searchTracks`) belongs to each provider extension. Keep your primary music providers above this extension in provider priority and enable the **Clean Up Instrumental & Off-Vocal Tracks** post-processing hook.
+## Build & Test
+```powershell
+node src/instrumental-cleanup/test.js
+node src/download-webhook/test.js
+powershell -ExecutionPolicy Bypass -File .\build.ps1
+```
+
+## Install in Mornye
+Add this URL in Mornye → **Extension Repo**:
+```text
+https://raw.githubusercontent.com/sigma36727/wowzzer/main/registry.json
+```

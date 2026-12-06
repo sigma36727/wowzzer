@@ -1,0 +1,147 @@
+{
+  "name": "download-webhook",
+  "displayName": "Download Activity Webhook",
+  "version": "1.1.0",
+  "description": "Sends download notifications, tracks songs/albums/artists in a persistent ledger (with M3U8/CSV/text import), and sends your artist/album/song summary to Discord, ntfy, or JSON webhooks on app launch.",
+  "author": "Community Utility",
+  "type": [
+    "download_provider"
+  ],
+  "permissions": {
+    "network": [
+      "discord.com",
+      "discordapp.com",
+      "ntfy.sh",
+      "hooks.slack.com",
+      "raw.githubusercontent.com",
+      "gist.githubusercontent.com",
+      "pastebin.com"
+    ],
+    "allowHttp": true,
+    "storage": true,
+    "file": false
+  },
+  "postProcessing": {
+    "enabled": true,
+    "hooks": [
+      {
+        "id": "notify_download_webhook",
+        "name": "Send Download Activity Webhook",
+        "description": "Records downloaded songs into your artist/album ledger and posts notifications to your webhook.",
+        "defaultEnabled": true,
+        "supportedFormats": [
+          "flac",
+          "mp3",
+          "m4a",
+          "aac",
+          "opus",
+          "ogg",
+          "wav",
+          "alac"
+        ]
+      }
+    ]
+  },
+  "settings": [
+    {
+      "key": "webhook_url",
+      "label": "Webhook URL",
+      "description": "Discord webhook URL, ntfy topic URL (e.g. https://ntfy.sh/my-music), Home Assistant webhook, or custom HTTP(S) endpoint.",
+      "type": "string",
+      "default": "",
+      "secret": true,
+      "grantsNetwork": true
+    },
+    {
+      "key": "payload_format",
+      "label": "Payload Format",
+      "description": "Choose discord for rich embeds, ntfy for mobile push alerts, or json for Home Assistant / custom webhooks.",
+      "type": "select",
+      "default": "discord",
+      "options": [
+        "discord",
+        "ntfy",
+        "json"
+      ]
+    },
+    {
+      "key": "auth_header",
+      "label": "Authorization Header (Optional)",
+      "description": "Optional value sent as the Authorization header (e.g. Bearer your_token).",
+      "type": "string",
+      "default": "",
+      "secret": true
+    },
+    {
+      "key": "include_artwork",
+      "label": "Include Cover Artwork",
+      "description": "Attach album cover art URL/thumbnail when available in track metadata.",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "notify_on_download",
+      "label": "Send Alert Per Downloaded Song",
+      "description": "Send an immediate webhook notification whenever a single song finishes downloading.",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "send_summary_on_start",
+      "label": "Send Library Summary on App Start",
+      "description": "Automatically send your tracked Artist / Album / Song count list to the webhook each time Mornye loads the extension.",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "silent_on_error",
+      "label": "Don't Fail Download on Webhook Error",
+      "description": "Keep downloaded songs even if the webhook endpoint is offline or unreachable.",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "key": "import_list_url",
+      "label": "Import Song List URL (M3U8 / CSV / TXT)",
+      "description": "Optional raw URL (e.g. GitHub Gist or Pastebin raw link) to an exported .m3u8, .csv, or text song list.",
+      "type": "string",
+      "default": "",
+      "grantsNetwork": true
+    },
+    {
+      "key": "import_list_text",
+      "label": "Or Paste Song List (M3U8 / CSV / Artist - Title)",
+      "description": "Paste lines from an exported .m3u8, CSV (Artist,Album,Title), or 'Artist - Title' list, then tap Import Song List.",
+      "type": "string",
+      "default": ""
+    },
+    {
+      "key": "import_library_button",
+      "label": "Import Song List Into Ledger",
+      "description": "Imports tracks from Import Song List URL or pasted text into your tracked Artist/Album/Song ledger.",
+      "type": "button",
+      "action": "importLibraryList"
+    },
+    {
+      "key": "send_summary_button",
+      "label": "Send Library Summary Now",
+      "description": "Immediately sends your Artist, Album count, and Song count list to the webhook.",
+      "type": "button",
+      "action": "sendLibrarySummary"
+    },
+    {
+      "key": "test_webhook_button",
+      "label": "Send Test Notification",
+      "description": "Sends a sample track payload to verify your webhook URL and format.",
+      "type": "button",
+      "action": "testWebhook"
+    },
+    {
+      "key": "clear_ledger_button",
+      "label": "Clear Tracked Song Ledger",
+      "description": "Clears all songs saved in this extension's library ledger.",
+      "type": "button",
+      "action": "clearLibraryLedger"
+    }
+  ]
+}
