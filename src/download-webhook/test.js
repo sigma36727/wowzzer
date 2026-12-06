@@ -165,8 +165,28 @@ assert.strictEqual(discordSummary.embeds[0].title, "Mornye Library Summary");
 assert.ok(discordSummary.embeds[0].description.includes("Artist X"));
 assert.ok(discordSummary.embeds[0].description.includes("2 albums, 2 songs"));
 
-// 8. Test webhook button
+// 8. Parse Mornye backup history.ndjson lines
+ext.clearLibraryLedger();
+const ndjsonInput = [
+    JSON.stringify({ artistName: "Imperial Circus Dead Decadence", albumName: "Album A", trackName: "Track 1" }),
+    JSON.stringify({ artistName: "Imperial Circus Dead Decadence", albumName: "Album B", trackName: "Track 2" }),
+    JSON.stringify({ artistName: "Kyiku", albumName: "stray sheep", trackName: "Track 3" }),
+    JSON.stringify({ artistName: "kyiku", albumName: "Even if it was a small prayer", trackName: "Track 4" })
+].join("\n");
+ext.initialize({
+    import_list_text: ndjsonInput,
+    import_list_url: ""
+});
+const ndRes = ext.importLibraryList();
+assert.strictEqual(ndRes.success, true);
+assert.ok(ndRes.message.includes("Imported 4 new songs"));
+const ndSummary = ext._summarizeLedger();
+assert.strictEqual(ndSummary.totals.artists, 2);
+assert.strictEqual(ndSummary.totals.albums, 4);
+assert.strictEqual(ndSummary.totals.songs, 4);
+
+// 9. Test webhook button
 const testBtn = ext.testWebhook();
 assert.strictEqual(testBtn.success, true);
 
-console.log("All download-webhook v1.1.0 tests passed!");
+console.log("All download-webhook v1.2.0 tests passed!");

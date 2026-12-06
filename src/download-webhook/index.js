@@ -275,12 +275,43 @@
         return out;
     }
 
+    function parseJsonEntry(obj) {
+        if (!obj || typeof obj !== "object") return null;
+        var title = obj.trackName || obj.track_name || obj.title || obj.name || obj.songName || "";
+        if (!title) return null;
+        var artist = obj.artistName || obj.artist_name || obj.artist || obj.albumArtist || obj.album_artist || "Unknown Artist";
+        var album = obj.albumName || obj.album_name || obj.album || "Unknown Album";
+        return {
+            artist: String(artist).trim() || "Unknown Artist",
+            album: String(album).trim() || "Unknown Album",
+            title: String(title).trim()
+        };
+    }
+
     /**
-     * Parses M3U8 (#EXTINF + file paths), CSV (Artist,Album,Title), pipe-delimited,
-     * or plain "Artist - Title" lines into normalized { artist, album, title } entries.
+     * Parses Mornye backup history.ndjson, JSON arrays, M3U8 (#EXTINF + file paths),
+     * CSV (Artist,Album,Title), pipe-delimited, or plain "Artist - Title" lines
+     * into normalized { artist, album, title } entries.
      */
     function parseSongListText(rawText) {
         if (!rawText || typeof rawText !== "string") return [];
+        var trimmedWhole = rawText.trim();
+        if (trimmedWhole.charAt(0) === "[") {
+            try {
+                var arr = JSON.parse(trimmedWhole);
+                if (Array.isArray(arr)) {
+                    var outArr = [];
+                    for (var a = 0; a < arr.length; a++) {
+                        var parsedObj = parseJsonEntry(arr[a]);
+                        if (parsedObj) outArr.push(parsedObj);
+                    }
+                    if (outArr.length > 0) return outArr;
+                }
+            } catch (_jsonArrErr) {
+                // Fall through to line-by-line parsing.
+            }
+        }
+
         var lines = rawText.split(/\r?\n/);
         var parsed = [];
         var pendingExtInf = null;
@@ -289,6 +320,20 @@
         for (var i = 0; i < lines.length; i++) {
             var line = lines[i].trim();
             if (!line) continue;
+
+            // Mornye .sflb history.ndjson line
+            if (line.charAt(0) === "{") {
+                try {
+                    var ndObj = JSON.parse(line);
+                    var ndEntry = parseJsonEntry(ndObj);
+                    if (ndEntry) {
+                        parsed.push(ndEntry);
+                        continue;
+                    }
+                } catch (_ndErr) {
+                    // Not valid JSON line; continue other parsers.
+                }
+            }
 
             if (/^#EXTM3U/i.test(line)) continue;
 

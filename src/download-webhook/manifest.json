@@ -1,8 +1,8 @@
 {
   "name": "download-webhook",
   "displayName": "Download Activity Webhook",
-  "version": "1.1.0",
-  "description": "Sends download notifications, tracks songs/albums/artists in a persistent ledger (with M3U8/CSV/text import), and sends your artist/album/song summary to Discord, ntfy, or JSON webhooks on app launch.",
+  "version": "1.2.0",
+  "description": "Sends download notifications, tracks songs/albums/artists in a persistent ledger (with .sflb history.ndjson, M3U8, CSV, and text import), and sends your artist/album/song summary to Discord, ntfy, or JSON webhooks on app launch.",
   "author": "Community Utility",
   "type": [
     "download_provider"
@@ -102,16 +102,16 @@
     },
     {
       "key": "import_list_url",
-      "label": "Import Song List URL (M3U8 / CSV / TXT)",
-      "description": "Optional raw URL (e.g. GitHub Gist or Pastebin raw link) to an exported .m3u8, .csv, or text song list.",
+      "label": "Import Song List URL (NDJSON / M3U8 / CSV)",
+      "description": "Optional raw URL (e.g. GitHub Gist or Pastebin raw link) to an exported history.ndjson, .m3u8, .csv, or text song list.",
       "type": "string",
       "default": "",
       "grantsNetwork": true
     },
     {
       "key": "import_list_text",
-      "label": "Or Paste Song List (M3U8 / CSV / Artist - Title)",
-      "description": "Paste lines from an exported .m3u8, CSV (Artist,Album,Title), or 'Artist - Title' list, then tap Import Song List.",
+      "label": "Or Paste Song List (NDJSON / M3U8 / CSV / Text)",
+      "description": "Paste contents of Mornye backup history.ndjson, .m3u8, CSV (Artist,Album,Title), or 'Artist - Title' lines, then tap Import Song List.",
       "type": "string",
       "default": ""
     },
